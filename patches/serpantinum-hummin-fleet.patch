@@ -1,8 +1,7 @@
-diff --git a/src/quickshell/guide/HumminTab.qml b/src/quickshell/guide/HumminTab.qml
-index c65b5f0..9dd97b9 100644
---- a/src/quickshell/guide/HumminTab.qml
-+++ b/src/quickshell/guide/HumminTab.qml
-@@ -17,37 +17,43 @@ GuideTab {
+diff -ruN a/src/quickshell/guide/HumminTab.qml b/src/quickshell/guide/HumminTab.qml
+--- a/src/quickshell/guide/HumminTab.qml	2026-12-04 11:49:34.291216704 +0100
++++ b/src/quickshell/guide/HumminTab.qml	2026-12-04 11:49:34.292944220 +0100
+@@ -17,37 +17,43 @@
          return null;
      }
  
@@ -66,7 +65,7 @@ index c65b5f0..9dd97b9 100644
      }
  
      function stateLabel(state) {
-@@ -61,7 +67,7 @@ GuideTab {
+@@ -61,7 +67,7 @@
      function hostIcon(host) {
          if (host === "Laptop") return "󰌢";
          if (host === "Mac") return "󰀵";
@@ -75,11 +74,10 @@ index c65b5f0..9dd97b9 100644
          return "󰒍";
      }
  
-@@ -84,6 +90,76 @@ GuideTab {
-             width: parent.width
+@@ -85,6 +91,76 @@
              spacing: rootObj.s(6)
  
-+            SettingsBlob {
+             SettingsBlob {
 +                SettingsRow {
 +                    rootObj: humminTabRoot.rootObj
 +                    searchable: false
@@ -149,10 +147,11 @@ index c65b5f0..9dd97b9 100644
 +                }
 +            }
 +
-             SettingsBlob {
++            SettingsBlob {
                  visible: !humminTabRoot.trayItem
                  SettingsRow {
-@@ -96,27 +172,66 @@ GuideTab {
+                     rootObj: humminTabRoot.rootObj
+@@ -96,27 +172,66 @@
              }
  
              Repeater {
@@ -228,7 +227,7 @@ index c65b5f0..9dd97b9 100644
                      }
                  }
              }
-@@ -134,7 +249,7 @@ GuideTab {
+@@ -134,7 +249,7 @@
          iconFontSize: 10
          iconTextColor: humminTabRoot.stateColor(row.info.state)
          title: row.info.name

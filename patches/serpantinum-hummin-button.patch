@@ -1,7 +1,7 @@
 diff -ruN a/src/assets/languages/en.json b/src/assets/languages/en.json
---- a/src/assets/languages/en.json	2026-11-09 03:16:08.007564051 +0100
-+++ b/src/assets/languages/en.json	2026-11-09 03:16:08.654218308 +0100
-@@ -32,6 +32,7 @@
+--- a/src/assets/languages/en.json	2026-12-04 11:49:34.269185283 +0100
++++ b/src/assets/languages/en.json	2026-12-04 11:49:34.271022677 +0100
+@@ -31,6 +31,7 @@
        "theme": "Theme",
        "notifications": "Notifications",
        "idle": "Idle",
@@ -9,9 +9,9 @@ diff -ruN a/src/assets/languages/en.json b/src/assets/languages/en.json
        "wellbeing": "Wellbeing",
        "tutorial": "Tutorial",
        "update": "Update",
-diff -ruN a/src/quickshell/bar/faces/left/LeftFace.qml b/src/quickshell/bar/faces/left/LeftFace.qml
---- a/src/quickshell/bar/faces/left/LeftFace.qml	2026-11-09 03:16:08.253249902 +0100
-+++ b/src/quickshell/bar/faces/left/LeftFace.qml	2026-11-09 03:20:27.783116987 +0100
+diff -ruN a/src/quickshell/bar/faces/left/ActionsFace.qml b/src/quickshell/bar/faces/left/ActionsFace.qml
+--- a/src/quickshell/bar/faces/left/ActionsFace.qml	2026-12-04 11:49:34.269316776 +0100
++++ b/src/quickshell/bar/faces/left/ActionsFace.qml	2026-12-04 11:49:34.271143395 +0100
 @@ -1,6 +1,8 @@
  import QtQuick
 +import QtQuick.Effects
@@ -21,8 +21,8 @@ diff -ruN a/src/quickshell/bar/faces/left/LeftFace.qml b/src/quickshell/bar/face
  import "../../../reusables"
  import "../../../"
  import "../../"
-@@ -138,7 +140,8 @@
-         Config.setSetting("idle", idleObj);
+@@ -75,7 +77,8 @@
+         Quickshell.execDetached(args);
      }
  
 -    readonly property int menuCount: menuItems ? menuItems.length : 0
@@ -31,7 +31,7 @@ diff -ruN a/src/quickshell/bar/faces/left/LeftFace.qml b/src/quickshell/bar/face
      readonly property real buttonsLength: menuCount > 0
          ? menuCount * (isVertical ? s(isCompact ? 28 : 30) : s(isCompact ? 30 : 32)) + (menuCount - 1) * s(isCompact ? 2 : 4)
          : 0
-@@ -150,6 +153,8 @@
+@@ -87,6 +90,8 @@
      component MenuButton: Item {
          id: menuBtn
          property string glyph: ""
@@ -40,15 +40,15 @@ diff -ruN a/src/quickshell/bar/faces/left/LeftFace.qml b/src/quickshell/bar/face
          property bool active: false
          property color activeColor: ThemeBackend.peach
          property int glyphYOffset: 0
-@@ -166,6 +171,7 @@
+@@ -105,6 +110,7 @@
          Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
  
          IconButton {
 +            id: menuIconBtn
              anchors.fill: parent
-             visible: !root.iconOnly
+             visible: !root.iconOnly && !root.xmas
              cornerRadius: Math.max(0, ThemeBackend.borderRadius - root.s(2))
-@@ -199,6 +205,26 @@
+@@ -347,6 +353,26 @@
              cursorShape: Qt.PointingHandCursor
              onClicked: menuBtn.clicked()
          }
@@ -75,7 +75,7 @@ diff -ruN a/src/quickshell/bar/faces/left/LeftFace.qml b/src/quickshell/bar/face
      }
  
      AxisFlow {
-@@ -234,5 +260,19 @@
+@@ -387,5 +413,19 @@
                  }
              }
          }
@@ -96,22 +96,22 @@ diff -ruN a/src/quickshell/bar/faces/left/LeftFace.qml b/src/quickshell/bar/face
      }
  }
 diff -ruN a/src/quickshell/bar/faces/tray/TrayFace.qml b/src/quickshell/bar/faces/tray/TrayFace.qml
---- a/src/quickshell/bar/faces/tray/TrayFace.qml	2026-11-09 03:16:08.253799550 +0100
-+++ b/src/quickshell/bar/faces/tray/TrayFace.qml	2026-11-09 03:16:08.654862666 +0100
-@@ -114,7 +114,8 @@
+--- a/src/quickshell/bar/faces/tray/TrayFace.qml	2026-12-04 11:49:34.269353700 +0100
++++ b/src/quickshell/bar/faces/tray/TrayFace.qml	2026-12-04 11:49:34.271180892 +0100
+@@ -142,7 +142,8 @@
  
          Repeater {
              id: trayRepeater
--            model: (!module || module.moduleActive) ? SystemTray.items : null
-+            // hummin-menubar has its own button in LeftFace
-+            model: (!module || module.moduleActive) ? SystemTray.items.values.filter(it => it && it.id !== "hummin-menubar") : null
+-            model: root.moduleActive ? SystemTray.items : null
++            // hummin-menubar has its own button in ActionsFace
++            model: root.moduleActive ? SystemTray.items.values.filter(it => it && it.id !== "hummin-menubar") : null
  
              onCountChanged: {
                  if (count === 0) {
 diff -ruN a/src/quickshell/guide/GuidePopup.qml b/src/quickshell/guide/GuidePopup.qml
---- a/src/quickshell/guide/GuidePopup.qml	2026-11-09 03:16:08.255585099 +0100
-+++ b/src/quickshell/guide/GuidePopup.qml	2026-11-09 03:16:08.655050006 +0100
-@@ -538,6 +538,7 @@
+--- a/src/quickshell/guide/GuidePopup.qml	2026-12-04 11:49:34.269498230 +0100
++++ b/src/quickshell/guide/GuidePopup.qml	2026-12-04 11:49:34.271224536 +0100
+@@ -751,6 +751,7 @@
          { id: "Screenshot", key: "screenshot", name: "Screenshot", icon: "󰹑", file: "screenshot/ScreenshotTab.qml" },
          { id: "Wellbeing", key: "wellbeing", name: "Wellbeing", icon: "󰄉", separatorBefore: true, file: "wellbeing/DigitalWellbeingTab.qml" },
          { id: "Idle", key: "idle", name: "Idle", icon: "󰒲", file: "IdleTab.qml" },
@@ -121,7 +121,7 @@ diff -ruN a/src/quickshell/guide/GuidePopup.qml b/src/quickshell/guide/GuidePopu
  
 diff -ruN a/src/quickshell/guide/HumminTab.qml b/src/quickshell/guide/HumminTab.qml
 --- a/src/quickshell/guide/HumminTab.qml	1970-01-01 01:00:00.000000000 +0100
-+++ b/src/quickshell/guide/HumminTab.qml	2026-11-09 03:16:08.655208572 +0100
++++ b/src/quickshell/guide/HumminTab.qml	2026-12-04 11:49:34.271255009 +0100
 @@ -0,0 +1,194 @@
 +import QtQuick
 +import QtQuick.Layouts

@@ -1,10 +1,9 @@
-diff --git a/src/assets/languages/en.json b/src/assets/languages/en.json
-index adcff08..2c502ab 100644
---- a/src/assets/languages/en.json
-+++ b/src/assets/languages/en.json
-@@ -121,6 +121,19 @@
-       "test": "Test notification",
-       "test_desc": "This is a test notification"
+diff -ruN a/src/assets/languages/en.json b/src/assets/languages/en.json
+--- a/src/assets/languages/en.json	2026-12-04 11:49:34.279895366 +0100
++++ b/src/assets/languages/en.json	2026-12-04 11:49:34.282027398 +0100
+@@ -199,6 +199,19 @@
+         }
+       }
      },
 +    "hummin": {
 +      "assistant": "Assistant",
@@ -22,36 +21,9 @@ index adcff08..2c502ab 100644
      "idle": {
        "enabled": {
          "title": "Enable idle system",
-diff --git a/src/quickshell/Shell.qml b/src/quickshell/Shell.qml
-index d232f8c..7e00050 100644
---- a/src/quickshell/Shell.qml
-+++ b/src/quickshell/Shell.qml
-@@ -51,6 +51,7 @@ ShellRoot {
-     LockRedactor {}
- 
-     Launcher {}
-+    Assistant {}
-     Clipboard {}    
-     Dashboard {}
- 
-diff --git a/src/quickshell/assistant/Assistant.qml b/src/quickshell/assistant/Assistant.qml
-new file mode 100644
-index 0000000..498b122
---- /dev/null
-+++ b/src/quickshell/assistant/Assistant.qml
-@@ -0,0 +1,7 @@
-+import Quickshell
-+
-+// The popup and side panel read AssistantState, which connects on first use
-+Scope {
-+    AssistantPopup {}
-+    AssistantSidePanel {}
-+}
-diff --git a/src/quickshell/assistant/AssistantChat.qml b/src/quickshell/assistant/AssistantChat.qml
-new file mode 100644
-index 0000000..4c2bfa9
---- /dev/null
-+++ b/src/quickshell/assistant/AssistantChat.qml
+diff -ruN a/src/quickshell/assistant/AssistantChat.qml b/src/quickshell/assistant/AssistantChat.qml
+--- a/src/quickshell/assistant/AssistantChat.qml	1970-01-01 01:00:00.000000000 +0100
++++ b/src/quickshell/assistant/AssistantChat.qml	2026-12-04 11:49:34.282333130 +0100
 @@ -0,0 +1,375 @@
 +import QtQuick
 +import QtQuick.Layouts
@@ -428,11 +400,9 @@ index 0000000..4c2bfa9
 +        AssistantState.pendingConfirm = null;
 +    }
 +}
-diff --git a/src/quickshell/assistant/AssistantPopup.qml b/src/quickshell/assistant/AssistantPopup.qml
-new file mode 100644
-index 0000000..e3ac556
---- /dev/null
-+++ b/src/quickshell/assistant/AssistantPopup.qml
+diff -ruN a/src/quickshell/assistant/AssistantPopup.qml b/src/quickshell/assistant/AssistantPopup.qml
+--- a/src/quickshell/assistant/AssistantPopup.qml	1970-01-01 01:00:00.000000000 +0100
++++ b/src/quickshell/assistant/AssistantPopup.qml	2026-12-04 11:49:34.282352126 +0100
 @@ -0,0 +1,64 @@
 +import QtQuick
 +import Quickshell
@@ -498,11 +468,20 @@ index 0000000..e3ac556
 +        }
 +    }
 +}
-diff --git a/src/quickshell/assistant/AssistantSidePanel.qml b/src/quickshell/assistant/AssistantSidePanel.qml
-new file mode 100644
-index 0000000..9e730df
---- /dev/null
-+++ b/src/quickshell/assistant/AssistantSidePanel.qml
+diff -ruN a/src/quickshell/assistant/Assistant.qml b/src/quickshell/assistant/Assistant.qml
+--- a/src/quickshell/assistant/Assistant.qml	1970-01-01 01:00:00.000000000 +0100
++++ b/src/quickshell/assistant/Assistant.qml	2026-12-04 11:49:34.282313825 +0100
+@@ -0,0 +1,7 @@
++import Quickshell
++
++// The popup and side panel read AssistantState, which connects on first use
++Scope {
++    AssistantPopup {}
++    AssistantSidePanel {}
++}
+diff -ruN a/src/quickshell/assistant/AssistantSidePanel.qml b/src/quickshell/assistant/AssistantSidePanel.qml
+--- a/src/quickshell/assistant/AssistantSidePanel.qml	1970-01-01 01:00:00.000000000 +0100
++++ b/src/quickshell/assistant/AssistantSidePanel.qml	2026-12-04 11:49:34.282401539 +0100
 @@ -0,0 +1,118 @@
 +import QtQuick
 +import Quickshell
@@ -622,11 +601,9 @@ index 0000000..9e730df
 +        }
 +    }
 +}
-diff --git a/src/quickshell/assistant/AssistantState.qml b/src/quickshell/assistant/AssistantState.qml
-new file mode 100644
-index 0000000..c359fdc
---- /dev/null
-+++ b/src/quickshell/assistant/AssistantState.qml
+diff -ruN a/src/quickshell/assistant/AssistantState.qml b/src/quickshell/assistant/AssistantState.qml
+--- a/src/quickshell/assistant/AssistantState.qml	1970-01-01 01:00:00.000000000 +0100
++++ b/src/quickshell/assistant/AssistantState.qml	2026-12-04 11:49:34.282423391 +0100
 @@ -0,0 +1,119 @@
 +pragma Singleton
 +import QtQuick
@@ -747,21 +724,18 @@ index 0000000..c359fdc
 +        onTriggered: if (!root.connected) root.reconnect() // never tear down a live connection
 +    }
 +}
-diff --git a/src/quickshell/assistant/qmldir b/src/quickshell/assistant/qmldir
-new file mode 100644
-index 0000000..632bf5e
---- /dev/null
-+++ b/src/quickshell/assistant/qmldir
+diff -ruN a/src/quickshell/assistant/qmldir b/src/quickshell/assistant/qmldir
+--- a/src/quickshell/assistant/qmldir	1970-01-01 01:00:00.000000000 +0100
++++ b/src/quickshell/assistant/qmldir	2026-12-04 11:49:34.282440810 +0100
 @@ -0,0 +1,4 @@
 +Assistant 1.0 Assistant.qml
 +AssistantChat 1.0 AssistantChat.qml
 +AssistantPopup 1.0 AssistantPopup.qml
 +AssistantSidePanel 1.0 AssistantSidePanel.qml
-diff --git a/src/quickshell/qmldir b/src/quickshell/qmldir
-index 464bbcb..927b333 100644
---- a/src/quickshell/qmldir
-+++ b/src/quickshell/qmldir
-@@ -8,6 +8,8 @@ FloatingEdgeTrigger 1.0 quickactions/FloatingEdgeTrigger.qml
+diff -ruN a/src/quickshell/qmldir b/src/quickshell/qmldir
+--- a/src/quickshell/qmldir	2026-12-04 11:49:34.280145410 +0100
++++ b/src/quickshell/qmldir	2026-12-04 11:49:34.282472616 +0100
+@@ -11,6 +11,8 @@
  Clipboard 1.0 clipboard/Clipboard.qml
  Dashboard 1.0 calendar/Dashboard.qml
  Launcher 1.0 launcher/Launcher.qml
@@ -769,4 +743,15 @@ index 464bbcb..927b333 100644
 +singleton AssistantState 1.0 assistant/AssistantState.qml
  ScreenshotOverlay 1.0 screenshot/ScreenshotOverlay.qml
  WallpaperEngine 1.0 wallpaper/WallpaperEngine.qml
- Idle 1.0 idle/Idle.qml
+ WallpaperCarousel 1.0 wallpaper/WallpaperCarousel.qml
+diff -ruN a/src/quickshell/Shell.qml b/src/quickshell/Shell.qml
+--- a/src/quickshell/Shell.qml	2026-12-04 11:49:34.280161616 +0100
++++ b/src/quickshell/Shell.qml	2026-12-04 11:49:34.282281353 +0100
+@@ -62,6 +62,7 @@
+         wanted: LauncherController.isVisible
+         Launcher {}
+     }
++    Assistant {}
+     IdleLazyLoader {
+         wanted: ClipboardController.isVisible
+         Clipboard {}
