@@ -27,17 +27,17 @@
     "hummin-menubar": {
       "flake": false,
       "locked": {
-        "lastModified": 1795408319,
-        "narHash": "sha256-7pC/OmAfSRRC95UP/jWMl1TZCeUTsLYByhEHMLnYldA=",
+        "lastModified": 1796722578,
+        "narHash": "sha256-ivlfFEATEQm9d1gEKYcmVgxsPJrYdASQ656PeYe9XSk=",
         "owner": "rennf93",
         "repo": "hummin-menubar-linux",
-        "rev": "3a2042a0712da762adb3e13079942dbe90bb6423",
+        "rev": "d57d4ea7f716bef603293aaa7a4b30eda84edb51",
         "type": "github"
       },
       "original": {
         "owner": "rennf93",
         "repo": "hummin-menubar-linux",
-        "rev": "3a2042a0712da762adb3e13079942dbe90bb6423",
+        "rev": "d57d4ea7f716bef603293aaa7a4b30eda84edb51",
         "type": "github"
       }
     },
