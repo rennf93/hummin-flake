@@ -2,13 +2,13 @@
 # menubar and the hummin CLI — plus, when the host runs serpantinum, its native shell UI
 # (bar button, popup/side-panel chat, settings page) grafted onto the host's serpantinum.
 # Pins mirror the author's nixos-config flake.lock so releases build what the author runs
-# (nixpkgs ac588ef / hummin e4f6aad = v1.13.2 / hummin-menubar d57d4ea / serpantinum v2.5.2).
+# (nixpkgs ac588ef / hummin e4f6aad = v1.13.2 / hummin-menubar d57d4ea / serpantinum v2.7.3).
 {
   description = "Hummin — Siri-like assistant for NixOS (native UI on serpantinum)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/ac588ef1c914865dad517b337ea0eb9694a4021c";
-    serpantinum = { url = "github:ilyamiro/serpantinum/v2.5.2"; inputs.nixpkgs.follows = "nixpkgs"; };
+    serpantinum = { url = "github:ilyamiro/serpantinum/v2.7.3"; inputs.nixpkgs.follows = "nixpkgs"; };
     hummin = {
       url = "github:rennf93/hummin/e4f6aad954e96556bf7ed9a0e0f30f23d0628e67";
       inputs.nixpkgs.follows = "nixpkgs";

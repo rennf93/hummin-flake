@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Bump serpantinum to v2.7.3 (ab9f149): the eval host still pinned v2.5.2 after the patches were rebased on v2.7.1, so the button patch failed at TrayFace.qml and CI was red since e889f49. All three patches apply on v2.7.3.
 - Bump hummin to v1.13.2 (e4f6aad: ws 8.23.0 for the pong DoS advisory, cross-spawn 7.1.0 and minimatch 11.0.8, Bedrock throttle retry, model catalog refresh).
 - Hummin settings tab shows the warm/cold state next to Running (e.g. "Running  ·  warm"), parsed from the menubar label.
 - Bump hummin-menubar to 3a2042a (warm rows adopted when already running, `~` expanded in `warmKeyFile`, tray registration keeps retrying, warm/cold label only on running rows, mode label ignores ssh warnings, a server mid-request counts as warm).

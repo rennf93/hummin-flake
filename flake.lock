@@ -74,16 +74,16 @@
         "ski": "ski"
       },
       "locked": {
-        "lastModified": 1795210403,
-        "narHash": "sha256-gKIjBVvCJtF9lBOyzmagGuqruVpvLb6JiUyceO47o68=",
+        "lastModified": 1796817494,
+        "narHash": "sha256-U/SWC1x8afCj/6HuyQTTHuA5Haf9cx2HF2fCCbLcCdI=",
         "owner": "ilyamiro",
         "repo": "serpantinum",
-        "rev": "cf4126078328b94583494d46648f812fb501cc02",
+        "rev": "ab9f149ba9aae720e51079a04b3536f2c6c999cc",
         "type": "github"
       },
       "original": {
         "owner": "ilyamiro",
-        "ref": "v2.5.2",
+        "ref": "v2.7.3",
         "repo": "serpantinum",
         "type": "github"
       }
@@ -91,11 +91,11 @@
     "serpantinum-wallpapers": {
       "flake": false,
       "locked": {
-        "lastModified": 1793124384,
-        "narHash": "sha256-ffCXeC8Yd8kltn14qwq8yIJW4LoocE/2PRma4+IY3Fw=",
+        "lastModified": 1796330207,
+        "narHash": "sha256-K8GhgY+FXeWu//V1ggIl/3fTAG5usOe9lNwRQ8q6CBc=",
         "owner": "ilyamiro",
         "repo": "shell-wallpapers",
-        "rev": "c9baa81ce63e27582934a002f7286437db9c5708",
+        "rev": "6c9517d02470623fa98c742bfd9d3a305a24ecc1",
         "type": "github"
       },
       "original": {
@@ -107,11 +107,11 @@
     "ski": {
       "flake": false,
       "locked": {
-        "lastModified": 1794135603,
-        "narHash": "sha256-qiNSb+vTGfmaTW62hgHC+uEj/xWyrbxgNAyObMTgne8=",
+        "lastModified": 1796586337,
+        "narHash": "sha256-CT5z6MeVijeG4YGtjbh/ncSllmFGsr7tyfc+rKlByvg=",
         "owner": "ilyamiro",
         "repo": "Ski",
-        "rev": "afff38b542c0dc74d204b275e70a5d0d0a8f5de9",
+        "rev": "a8850097476bc3ccd6c93c734788a27809f283d0",
         "type": "github"
       },
       "original": {
